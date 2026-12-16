@@ -272,6 +272,7 @@ export const sectionDocuments = [
     "intro": "For project enquiries and opportunities to engage with RESILIACT, contact the coordinating organisation.",
     "organisation": "NORSAR",
     "role": "Project coordinator",
+    "email": "resiliact-project@norsar.no",
     "address": "Gunnar Randers vei 15\n2007 Kjeller, Norway",
     "websiteLabel": "Visit NORSAR",
     "websiteUrl": "https://www.norsar.no/",

@@ -36,9 +36,12 @@ export function NewsPage({document: doc, articles = [], richText, downloadLinks}
   const media = [...(doc.mediaLinks || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''))
   const posts = [...articles].sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
   return h('div', {className: 'wrap news-page'},
-    h('div', {className: 'news-page-header'}, h('p', {className: 'eyebrow'}, doc.eyebrow || 'NEWS & EVENTS'),
-      h('h1', {className: 'page-title'}, doc.pageHeading || 'News & Events'),
-      h('p', {className: 'news-page-intro'}, doc.intro || doc.homeSummary || 'Follow the latest news, events and stories from RESILIACT.')),
+    h('div', {className: 'news-page-header'},
+      h('div', null,
+        h('p', {className: 'eyebrow'}, doc.eyebrow || 'NEWS & EVENTS'),
+        h('h1', {className: 'page-title'}, doc.pageHeading || 'News & Events'),
+        h('p', {className: 'news-page-intro'}, doc.intro || doc.homeSummary || 'Follow the latest news, events and stories from RESILIACT.')),
+      externalLink('Subscribe to the newsletter', 'https://preview.mailerlite.io/forms/2867902/206837200654959801/share', 'button')),
     h('section', {className: 'news-page-block', 'aria-labelledby': 'events-heading'},
       h('h2', {id: 'events-heading'}, doc.eventsHeading || 'Events calendar'),
       h('p', null, doc.eventsIntro || 'Meet the RESILIACT community at project meetings, workshops and public events.'),

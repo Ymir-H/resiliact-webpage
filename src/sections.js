@@ -144,7 +144,7 @@ export function renderSections(records = []) {
     partner.append(node('strong', '', item.name), node('span', '', item.country))
     return partner
   }))
-  setText('.contact-grid > div:first-child > p:last-child', contact.intro)
+  setText('.contact-intro', contact.intro)
   setText('.contact-details h3', contact.organisation)
   setText('.contact-details > p:first-of-type', contact.role)
   setText('.contact-details > p:nth-of-type(2)', contact.address)
@@ -152,6 +152,8 @@ export function renderSections(records = []) {
   const details = document.querySelector('.contact-details')
   details.querySelector('.button').replaceWith(link(contact.websiteLabel, contact.websiteUrl, 'button light'))
   details.querySelector('.contact-cordis').replaceWith(link(contact.projectLinkLabel, contact.projectLinkUrl, 'contact-cordis'))
-  details.querySelector('.contact-email')?.remove()
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email || '')) details.append(link(contact.email, `mailto:${contact.email}`, 'contact-email contact-cordis'))
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email || '') ? contact.email : getSection([], 'contact').email
+  const emailLink = details.querySelector('.contact-email')
+  emailLink.textContent = email
+  emailLink.href = `mailto:${email}`
 }
